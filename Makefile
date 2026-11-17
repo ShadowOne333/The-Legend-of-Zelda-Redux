@@ -14,7 +14,9 @@ ASM_FILE = code/main.asm
 ASAR = bin/asar
 XKAS = bin/xkas
 FLIPS = bin/flips
-CHECKSUM = dab79c84934f9aa5db4e7dad390e5d0c12443fa2
+CHECKSUM_1 = dab79c84934f9aa5db4e7dad390e5d0c12443fa2
+# NO-INTRO ROM checksum
+CHECKSUM_2 = 799459548f9636dd263200da494f04058f5540e2
 #-------------------------------------
 all: verify-name prepare verify-sha prepare compile-asm create-bps
 #-------------------------------------
@@ -37,7 +39,7 @@ verify-sha:
 		echo "Base ROM was not found. Place the 'Legend of Zelda, The (USA).nes' ROM inside the 'rom' folder."; \
 	fi
 	@sha1=$$(sha1sum "$(CLEAN_ROM)" | awk '{print $$1}'); \
-	if [ "$$sha1" = "$(CHECKSUM)" ]; then \
+	if [ "$$sha1" = "$(CHECKSUM_1)" ] || [ "$$sha1" = "$(CHECKSUM_2)" ]; then \
 		echo "Base ROM SHA-1 checksum verified. Patching MMC1 version with Redux..."; \
 	else \
 		echo "Base ROM checksum is incorrect. Use a Zelda 1 ROM with the proper SHA-1 checksum for patching."; \
